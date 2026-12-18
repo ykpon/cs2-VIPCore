@@ -5,7 +5,7 @@
 
 ## Installation
 1. Install [CounterStrike Sharp](https://github.com/roflmuffin/CounterStrikeSharp), [Metamod:Source](https://www.sourcemm.net/downloads.php/?branch=master)
-3. Download [VIPCore](https://github.com/partiusfabaa/cs2-VIPCore/releases)
+3. Download [VIPCore](https://github.com/ykpon/cs2-VIPCore/releases)
 4. Unpack the archive and upload it to the game server **(example path: `addons/counterstrikesharp/plugins`)**
 
 ### Put the modules in this path `addons/counterstrikesharp/plugins`
@@ -43,6 +43,11 @@ Configs from VIPCore 1.x are converted on the first start: groups are taken out 
 | `DisableOnPistolRound` | `["Items"]` | Features that do not work in pistol rounds (first round and first round after the side switch) |
 | `VipLogging` | `true` | Log VIPCore actions |
 | `Connection` | | MySQL connection |
+| `Connection.MinimumPoolSize` | `0` | Minimum number of connections to keep in the pool |
+| `Connection.MaximumPoolSize` | `640` | Maximum number of connections in the pool |
+
+Use whole numbers with `0 <= MinimumPoolSize <= MaximumPoolSize` and `MaximumPoolSize >= 1`.
+Existing configs can omit both settings. Restart VIPCore after changing connection settings.
 
 ```json
 {
@@ -61,7 +66,9 @@ Configs from VIPCore 1.x are converted on the first start: groups are taken out 
     "Database": "database",
     "User": "user",
     "Password": "password",
-    "Port": 3306
+    "Port": 3306,
+    "MinimumPoolSize": 0,
+    "MaximumPoolSize": 640
   }
 }
 ```
